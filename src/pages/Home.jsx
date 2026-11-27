@@ -1,13 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Star, X } from 'lucide-react';
-import webImage from '../assets/web.jpeg';
+import { ArrowRight, CheckCircle, Star } from 'lucide-react';
 import './Home.css';
 
 const Home = () => {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [showImagePopup, setShowImagePopup] = useState(false);
 
   const location = useLocation();
 
@@ -15,27 +13,8 @@ const Home = () => {
     setIsLoggedIn(!!localStorage.getItem('token'));
   }, [location]);
 
-  useEffect(() => {
-    // Show popup after a short delay when the page loads
-    const timer = setTimeout(() => {
-      setShowImagePopup(true);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <div className="home-page">
-      {/* Image Popup */}
-      {showImagePopup && (
-        <div className="popup-overlay" onClick={() => setShowImagePopup(false)}>
-          <div className="popup-container" onClick={(e) => e.stopPropagation()}>
-            <button className="popup-close-btn" onClick={() => setShowImagePopup(false)}>
-              <X size={22} />
-            </button>
-            <img src={webImage} alt="CareerDream Promotion" className="popup-image" />
-          </div>
-        </div>
-      )}
       {/* Hero Section */}
       <section className="hero">
         <div className="container hero-content animate-fade-in">
