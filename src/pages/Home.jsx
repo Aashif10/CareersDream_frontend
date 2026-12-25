@@ -27,10 +27,9 @@ const Home = () => {
             <Link to="/contact" className="btn btn-secondary">Book Free Counselling</Link>
           </div>
           <div className="trusted-by">
-            <p>Trusted By: Helping students, schools, and parents make smarter career decisions.</p>
+            <p>Trusted By: Helping students and parents make smarter career decisions.</p>
             <div className="stats-mini">
               <span><strong>100+</strong> Students Guided</span>
-              <span><strong>25+</strong> Schools Connected</span>
               <span><strong>10+</strong> Career Experts</span>
               <span><strong>95%</strong> Student Satisfaction</span>
             </div>
@@ -144,7 +143,7 @@ const Home = () => {
       {/* Testimonials */}
       <section className="testimonials section-padding">
         <div className="container">
-          <h2 className="heading-secondary text-center">Student Success Stories</h2>
+          <h2 className="heading-secondary text-center">Testimonials</h2>
           <div className="grid grid-cols-3 gap-8">
             <div className="testimonial-card">
               <p>"It was an excellent experience in the workshop, as it pointed out many valid points everyone should work on. It was also an interactive session, that makes it more heartfelt.”</p>
