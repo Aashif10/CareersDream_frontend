@@ -1,10 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, CheckCircle, Star, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import img1 from '../assets/crousel/img1.jpg';
-import img2 from '../assets/crousel/img2.jpg';
-import img3 from '../assets/crousel/img3.jpg';
-import img4 from '../assets/crousel/img4.jpg';
+import img1 from '../assets/crousel/event1.jpeg';
+import img2 from '../assets/crousel/event2.jpeg';
+import img3 from '../assets/crousel/event3.jpeg';
+import img4 from '../assets/crousel/event4.jpeg';
+import img5 from '../assets/crousel/event5.jpeg';
+import img6 from '../assets/crousel/event6.jpeg';
+import img7 from '../assets/crousel/event7.jpeg';
+import img8 from '../assets/crousel/event8.jpeg';
+import img9 from '../assets/crousel/event9.jpeg';
 import nationalEventImg from '../assets/Events/national_event.jpg';
 import './Home.css';
 
@@ -13,6 +18,11 @@ const carouselImages = [
   { src: img2, alt: 'Student mentoring' },
   { src: img3, alt: 'Career counselling workshop' },
   { src: img4, alt: 'Future planning and skills' },
+  { src: img5, alt: 'Career counselling event' },
+  { src: img6, alt: 'Student guidance workshop' },
+  { src: img7, alt: 'Career development session' },
+  { src: img8, alt: 'Interactive mentorship program' },
+  { src: img9, alt: 'CareersDream event highlight' },
 ];
 
 const carouselSlides = [...carouselImages, carouselImages[0]];
