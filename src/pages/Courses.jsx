@@ -15,7 +15,7 @@ const Courses = () => {
       title: "Soft skill Development",
       duration: "Self Paste",
       for: "All Students",
-      points: ["Science vs Commerce vs Arts", "Subject selection", "Future opportunities", "Parent guidance", "Career roadmap"],
+      points: ["Presentation Skills", "Communication", "Body Language", "Time Management", "Everyday Planning"],
       icon: <BookOpen />
     },
     {
@@ -47,8 +47,8 @@ const Courses = () => {
       icon: <Globe />
     },
     {
-      title: "Skill Development Program",
-      duration: "4-8 Weeks",
+      title: "On Demand Webinaars",
+      duration: "Self-paced",
       for: "All Students",
       points: ["Communication Skills", "Leadership", "Critical Thinking", "Time Management", "Problem Solving"],
       icon: <CheckCircle />
