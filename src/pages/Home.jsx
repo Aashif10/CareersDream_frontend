@@ -1,11 +1,23 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Star } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, CheckCircle, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import img1 from '../assets/crousel/img1.jpg';
+import img2 from '../assets/crousel/img2.jpg';
+import img3 from '../assets/crousel/img3.jpg';
+import img4 from '../assets/crousel/img4.jpg';
 import './Home.css';
+
+const carouselImages = [
+  { src: img1, alt: 'Career guidance session' },
+  { src: img2, alt: 'Student mentoring' },
+  { src: img3, alt: 'Career counselling workshop' },
+  { src: img4, alt: 'Future planning and skills' },
+];
 
 const Home = () => {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   const location = useLocation();
 
@@ -13,25 +25,85 @@ const Home = () => {
     setIsLoggedIn(!!localStorage.getItem('token'));
   }, [location]);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
+  };
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
+  };
+
   return (
     <div className="home-page">
       {/* Hero Section */}
       <section className="hero">
-        <div className="container hero-content animate-fade-in">
-          <h1 className="heading-primary">Shape Your Future with the Right Career Guidance</h1>
-          <p className="subheading">At CareersDream, we help students discover their strengths, explore career opportunities, and make informed decisions through expert Counselling, psychometric assessments, and personalized career planning.</p>
-          <div className="hero-buttons">
-            <Link to={isLoggedIn ? "/counselling" : "/register"} className="btn btn-primary">Get Started</Link>
-          
-            {showLoginModal && <AdminLoginModal onClose={() => setShowLoginModal(false)} />}
-            <Link to="/contact" className="btn btn-secondary">Book Free Counselling</Link>
+        <div className="container hero-grid animate-fade-in">
+          <div className="hero-content">
+            <h1 className="heading-primary">Shape Your Future with the Right Career Guidance</h1>
+            <p className="subheading">At CareersDream, we help students discover their strengths, explore career opportunities, and make informed decisions through expert Counselling, psychometric assessments, and personalized career planning.</p>
+            <div className="hero-buttons">
+              <Link to={isLoggedIn ? "/counselling" : "/register"} className="btn btn-primary">Get Started</Link>
+              {showLoginModal && <AdminLoginModal onClose={() => setShowLoginModal(false)} />}
+              <Link to="/contact" className="btn btn-secondary">Book Free Counselling</Link>
+            </div>
+            <div className="trusted-by">
+              <p>Trusted By: Helping students and parents make smarter career decisions.</p>
+              <div className="stats-mini">
+                <span><strong>100+</strong> Students Guided</span>
+                <span><strong>10+</strong> Career Experts</span>
+                <span><strong>95%</strong> Student Satisfaction</span>
+              </div>
+            </div>
           </div>
-          <div className="trusted-by">
-            <p>Trusted By: Helping students and parents make smarter career decisions.</p>
-            <div className="stats-mini">
-              <span><strong>100+</strong> Students Guided</span>
-              <span><strong>10+</strong> Career Experts</span>
-              <span><strong>95%</strong> Student Satisfaction</span>
+
+          <div className="hero-carousel">
+            <div className="carousel-viewport">
+              <div
+                className="carousel-track"
+                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+              >
+                {carouselImages.map((img, idx) => (
+                  <div key={idx} className="carousel-slide">
+                    <img src={img.src} alt={img.alt} className="carousel-img" />
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="carousel-arrow carousel-arrow-prev"
+                onClick={prevSlide}
+                aria-label="Previous slide"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                className="carousel-arrow carousel-arrow-next"
+                onClick={nextSlide}
+                aria-label="Next slide"
+              >
+                <ChevronRight size={20} />
+              </button>
+
+              <div className="carousel-dots">
+                {carouselImages.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className={`carousel-dot ${idx === currentSlide ? 'active' : ''}`}
+                    onClick={() => setCurrentSlide(idx)}
+                    aria-label={`Go to slide ${idx + 1}`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>

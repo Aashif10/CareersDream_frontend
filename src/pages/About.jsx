@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Target, Lightbulb, Heart, Shield, Users, BookOpen, Star } from 'lucide-react';
+import oliviaImg from '../assets/olivia.jpeg';
 import './About.css';
 
 const About = () => {
@@ -15,17 +16,22 @@ const About = () => {
 
       {/* Who We Are & Our Story */}
       <section className="section-padding container">
-        <div className="grid grid-cols-2 gap-8 items-center">
-          <div>
-            <h2 className="heading-secondary">Helping Students Turn Dreams into Careers</h2>
-            <p>At CareersDream, we believe that every student has unique talents, interests, and aspirations. Choosing the right career is one of the most important decisions in life, and we are committed to making that journey easier, more informed, and more successful.</p>
-            <p>Our platform provides career counseling, psychometric assessments, college and course guidance, skill development programs, and mentorship to help students discover the career path that best matches their abilities and goals.</p>
+        <div className="story-header text-center">
+          <h2 className="heading-secondary">About Us – The Story Behind CareersDream</h2>
+          <p className="story-subtitle">Born from Experience. Driven by Purpose. Built to Empower.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-8 items-center story-grid">
+          <div className="story-image-wrapper">
+            <img src={oliviaImg} alt="The Story Behind CareersDream" className="story-image" />
           </div>
           <div className="story-box bg-light">
-            <h3>Our Story</h3>
-            <p>Every great career begins with the right guidance.</p>
-            <p>CareersDream was founded with a simple mission—to bridge the gap between students' aspirations and the ever-changing world of education and careers. Many students face confusion when choosing subjects, colleges, or career paths due to limited awareness and lack of professional guidance.</p>
-            <p>Recognizing this challenge, CareersDream was created to provide reliable, unbiased, and personalized career counseling.</p>
+            <p>Every meaningful initiative begins with a story. CareersDream began with mine.</p>
+            <blockquote className="story-quote">
+              "CareersDream was created not because my career journey was perfect, but because it wasn't. Every challenge I encountered made me realise how much difference the right guidance, support and opportunities can make."
+            </blockquote>
+            <p>At CareersDream, we believe that career development goes far beyond choosing a profession. It is about discovering potential, making informed decisions, building relevant skills and preparing for the opportunities and challenges of the real world.</p>
+            <p>Through career counselling, mentorship, skill-development initiatives, interactive workshops and professional guidance, we aim to create a supportive ecosystem where individuals can explore possibilities, gain clarity and take confident steps towards their aspirations.</p>
+            <p>We want to make career guidance more accessible, practical and meaningful — from school students exploring their interests to graduates, researchers and professionals navigating their next big transition.</p>
           </div>
         </div>
       </section>

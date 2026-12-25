@@ -41,6 +41,50 @@
   margin-bottom: 0;
 }
 
+.story-header {
+  margin-bottom: 2.5rem;
+}
+
+.story-header .heading-secondary {
+  margin-bottom: 0.5rem;
+}
+
+.story-subtitle {
+  font-weight: 600;
+  color: var(--color-indigo);
+  font-size: 1.15rem;
+  margin-bottom: 0;
+}
+
+.story-quote {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background: rgba(238, 197, 80, 0.12);
+  border-left: 4px solid var(--color-maize);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--color-gunmetal);
+}
+
+.story-grid {
+  grid-template-columns: 380px 1fr;
+}
+
+.story-image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.story-image {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.15);
+}
+
 .card-dark {
   background: rgba(255,255,255,0.05);
   padding: 3rem;
