@@ -32,12 +32,18 @@ const Courses = () => {
       points: ["Personality Assessment", "Interest Assessment", "Aptitude Assessment", "Learning Style", "Recommendation Report"],
       icon: <Award />
     },
-   
+    {
+      title: "Internship Guidance",
+      duration: "2 Hours",
+      for: "Class 12 & Graduates",
+      points: ["College Selection", "Course Selection", "University Comparison", "Application Guidance", "Admission Strategy"],
+      icon: <BookOpen />
+    },
     {
       title: "Study Abroad Guidance",
-      duration: "Ongoing",
-      for: "High School & College",
-      points: ["Country Selection", "University Selection", "SOP & LOR Guidance", "Visa Assistance", "Scholarships"],
+      duration: "2 Hours",
+      for: "Graduate and Post-Graduate",
+      points: ["Country Selection", "University Selection", "SOP & LOR Guidance", "Scholarships"],
       icon: <Globe />
     },
     {
