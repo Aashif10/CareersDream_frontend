@@ -18,6 +18,7 @@ const Home = () => {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
 
   const location = useLocation();
 
@@ -26,11 +27,12 @@ const Home = () => {
   }, [location]);
 
   useEffect(() => {
+    if (isCarouselPaused) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
-    }, 3500);
+    }, 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [isCarouselPaused]);
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
@@ -63,7 +65,11 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="hero-carousel">
+          <div
+            className="hero-carousel"
+            onMouseEnter={() => setIsCarouselPaused(true)}
+            onMouseLeave={() => setIsCarouselPaused(false)}
+          >
             <div className="carousel-viewport">
               <div
                 className="carousel-track"
