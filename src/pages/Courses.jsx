@@ -32,13 +32,7 @@ const Courses = () => {
       points: ["Personality Assessment", "Interest Assessment", "Aptitude Assessment", "Learning Style", "Recommendation Report"],
       icon: <Award />
     },
-    {
-      title: "College Admission Guidance",
-      duration: "Ongoing",
-      for: "Class 12 & Graduates",
-      points: ["College Selection", "Course Selection", "University Comparison", "Application Guidance", "Admission Strategy"],
-      icon: <BookOpen />
-    },
+   
     {
       title: "Study Abroad Guidance",
       duration: "Ongoing",
