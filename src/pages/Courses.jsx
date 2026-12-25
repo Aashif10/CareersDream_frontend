@@ -47,10 +47,10 @@ const Courses = () => {
       icon: <Globe />
     },
     {
-      title: "On Demand Webinaars",
+      title: "On Demand Webinars",
       duration: "Self-paced",
       for: "All Students",
-      points: ["Communication Skills", "Leadership", "Critical Thinking", "Time Management", "Problem Solving"],
+      points: ["Communication Skills", "Leadership", "Data Analysis", "Memory Techniques", "Fellowships/Scholarships"],
       icon: <CheckCircle />
     },
     {
@@ -65,6 +65,27 @@ const Courses = () => {
       duration: "2 Weeks",
       for: "College Students & Grads",
       points: ["Resume Writing", "LinkedIn Profile", "HR Interview", "Technical Interview", "Mock Interviews"],
+      icon: <PenTool />
+    },
+    {
+      title: "Memory Techniques",
+      duration: "2 Weeks",
+      for: "All Students",
+      points: ["Memory Blocks", "Active Recall", "Feynman Technique", "Memory Palace", "Mnemonics"],
+      icon: <PenTool />
+    },
+    {
+      title: "On Demand Workshops",
+      duration: "2-3 Days",
+      for: "Post Graduates , PhD, Post Doc",
+      points: ["Scientific Talks", "Intrumentation Hands-On", "Data Analysis", "Scientific Networking", "Job Opportunities"],
+      icon: <PenTool />
+    },
+    {
+      title: "Mock Interviews",
+      duration: "1 Hour Session",
+      for: "Graduate, Post Graduate & Professionals",
+      points: ["Interviews Ready Preprations", "Industry-Academic Experts Panel", "Individualized Feedback", "Gap Bridging Exercise"],
       icon: <PenTool />
     }
   ];
