@@ -5,7 +5,7 @@ import img1 from '../assets/crousel/img1.jpg';
 import img2 from '../assets/crousel/img2.jpg';
 import img3 from '../assets/crousel/img3.jpg';
 import img4 from '../assets/crousel/img4.jpg';
-import nationalEventImg from '../assets/events/national_event.jpg';
+import nationalEventImg from '../assets/Events/national_event.jpg';
 import './Home.css';
 
 const carouselImages = [
