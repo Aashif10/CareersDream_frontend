@@ -7,14 +7,14 @@ const Courses = () => {
     {
       title: "Career Discovery Program",
       duration: "2 Weeks",
-      for: "Class 8–10 Students",
+      for: "All Students",
       points: ["Self-discovery", "Career exploration", "Goal setting", "Understanding options", "Future planning"],
       icon: <Compass />
     },
     {
-      title: "Stream Selection Program",
-      duration: "1 Week",
-      for: "Class 10 Students",
+      title: "Soft skill Development",
+      duration: "Self Paste",
+      for: "All Students",
       points: ["Science vs Commerce vs Arts", "Subject selection", "Future opportunities", "Parent guidance", "Career roadmap"],
       icon: <BookOpen />
     },
