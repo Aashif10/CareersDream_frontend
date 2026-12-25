@@ -43,8 +43,7 @@ const Home = () => {
         <div className="container text-center">
           <h2 className="heading-secondary">Your Trusted Career Counselling Partner</h2>
           <p className="about-text">
-            Choosing the right career is one of the most important decisions in life. CareersDream empowers students with personalized career guidance, expert mentorship, aptitude assessments, and skill development programs. Whether you are in school, college, or preparing for competitive exams, we help you choose the career path that matches your passion, abilities, and future goals.
-          </p>
+            Choosing the right career is one of the most important decisions in life. CareersDream empowers students with personalized career guidance, expert mentorship, aptitude assessments, and skill development programs.</p>
         </div>
       </section>
 
