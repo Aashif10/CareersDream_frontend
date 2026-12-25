@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { X, Calendar } from 'lucide-react';
-import nationalEventImg from '../assets/events/national_event.jpg';
+import nationalEventImg from '../assets/Events/national_event.jpg';
 import './upcoming_event.css';
 
 const events = [
