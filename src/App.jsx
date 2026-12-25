@@ -15,6 +15,7 @@ import FAQ from './pages/faq';
 import ContactUs from './pages/contactus';
 import Privacy from './pages/privacy';
 import PersonalityTest from './pages/personalitytest';
+import UpcomingEvent from './pages/upcoming_event';
 import AdminDashboard from './AdminDashboard';
 import Team from './AdminDashboard/addmember';
 import TeamList from './AdminDashboard/teamlist';
@@ -61,6 +62,7 @@ function AppLayout() {
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contactus" element={<ContactUs />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/upcoming_event" element={<UpcomingEvent />} />
 
           {/* Admin Protected Routes */}
           <Route path="/admin" element={<AdminProtectedRoute><AdminDashboard /></AdminProtectedRoute>} />

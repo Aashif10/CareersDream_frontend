@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import logo from '../assets/DreamLogo.png';
+import newBadgeGif from '../assets/new-animated-gif.gif';
 import './Header.css';
 
 const Header = () => {
@@ -90,6 +91,11 @@ const Header = () => {
           <Link to="/students" onClick={() => setIsMenuOpen(false)}>For Students</Link>
           <Link to="/assessment" onClick={() => setIsMenuOpen(false)}>Assessment</Link>
           <Link to="/contactus" onClick={() => setIsMenuOpen(false)}>Contact Us</Link>
+          <Link to="/upcoming_event" className="nav-event-link" onClick={() => setIsMenuOpen(false)}>
+            Upcoming Event
+            <img src={newBadgeGif} alt="New" className="nav-new-badge" />
+          </Link>
+
 
           <div className="auth-buttons mobile-only">
             {isLoggedIn ? (

@@ -43,6 +43,21 @@
   color: var(--color-maize);
 }
 
+.nav-event-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-new-badge {
+  position: absolute;
+  top: -14px;
+  right: -22px;
+  height: 22px;
+  width: auto;
+  pointer-events: none;
+}
+
 .auth-buttons {
   display: flex;
   gap: 1rem;
