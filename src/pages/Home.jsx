@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ArrowLeft, CheckCircle, Star, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import img1 from '../assets/crousel/img1.jpg';
 import img2 from '../assets/crousel/img2.jpg';
 import img3 from '../assets/crousel/img3.jpg';
 import img4 from '../assets/crousel/img4.jpg';
+import nationalEventImg from '../assets/events/national_event.jpg';
 import './Home.css';
 
 const carouselImages = [
@@ -14,11 +15,60 @@ const carouselImages = [
   { src: img4, alt: 'Future planning and skills' },
 ];
 
+const carouselSlides = [...carouselImages, carouselImages[0]];
+
+const recentEventsData = [
+  {
+    id: 1,
+    image: nationalEventImg,
+    title: 'Mohan Kumar',
+    subtitle: 'National Career Seminar',
+    description:
+      'An interactive national seminar focused on helping students shift from confusion to curiosity, build resilience, and plan long-term career goals with clarity.',
+  },
+  {
+    id: 2,
+    image: img1,
+    title: 'Aastha Jha',
+    subtitle: 'School & College Outreach',
+    description:
+      'One-on-one counselling sessions and aptitude discussions designed to help students identify their core strengths and explore emerging career paths.',
+  },
+  {
+    id: 3,
+    image: img2,
+    title: 'Riya Sharma',
+    subtitle: 'Interactive Skill Session',
+    description:
+      'Hands-on mentorship workshop guiding graduates and school learners through resume building, communication skills, and interview readiness.',
+  },
+  {
+    id: 4,
+    image: img3,
+    title: 'Priyanshu Verma',
+    subtitle: 'Career Clarity Program',
+    description:
+      'Scientifically structured assessment camp enabling students and parents to make informed academic and subject selection decisions.',
+  },
+  {
+    id: 5,
+    image: img4,
+    title: 'Future Skills & Higher Studies',
+    subtitle: 'Expert Panel Discussion',
+    description:
+      'Industry experts and academic mentors shared actionable roadmaps for higher education, fellowships, and transitioning into modern careers.',
+  },
+];
+
 const Home = () => {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isTransitionEnabled, setIsTransitionEnabled] = useState(true);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(null);
+  const [selectedRecentEvent, setSelectedRecentEvent] = useState(null);
+  const recentEventsRef = useRef(null);
 
   const location = useLocation();
 
@@ -27,19 +77,67 @@ const Home = () => {
   }, [location]);
 
   useEffect(() => {
-    if (isCarouselPaused) return;
+    if (isCarouselPaused || selectedImageIndex !== null) return;
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
+      setIsTransitionEnabled(true);
+      setCurrentSlide((prev) => (prev >= carouselImages.length ? carouselImages.length : prev + 1));
     }, 6000);
     return () => clearInterval(timer);
-  }, [isCarouselPaused]);
+  }, [isCarouselPaused, selectedImageIndex]);
+
+  const selectedImage = selectedImageIndex !== null ? carouselImages[selectedImageIndex] : null;
+
+  const prevModalImage = () => {
+    setSelectedImageIndex((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
+  };
+
+  const nextModalImage = () => {
+    setSelectedImageIndex((prev) => (prev + 1) % carouselImages.length);
+  };
+
+  const scrollRecentEvents = (direction) => {
+    if (!recentEventsRef.current) return;
+    const container = recentEventsRef.current;
+    const card = container.querySelector('.recent-event-card');
+    const step = card ? card.offsetWidth + 24 : 320;
+    container.scrollBy({
+      left: direction === 'next' ? step : -step,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleTransitionEnd = () => {
+    if (currentSlide === carouselImages.length) {
+      setIsTransitionEnabled(false);
+      setCurrentSlide(0);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsTransitionEnabled(true);
+        });
+      });
+    }
+  };
 
   const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
+    if (currentSlide === 0) {
+      setIsTransitionEnabled(false);
+      setCurrentSlide(carouselImages.length);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsTransitionEnabled(true);
+          setCurrentSlide(carouselImages.length - 1);
+        });
+      });
+    } else {
+      setIsTransitionEnabled(true);
+      setCurrentSlide((prev) => prev - 1);
+    }
   };
 
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
+    if (currentSlide >= carouselImages.length) return;
+    setIsTransitionEnabled(true);
+    setCurrentSlide((prev) => prev + 1);
   };
 
   return (
@@ -72,12 +170,20 @@ const Home = () => {
           >
             <div className="carousel-viewport">
               <div
-                className="carousel-track"
-                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+                className={`carousel-track${isTransitionEnabled ? '' : ' no-transition'}`}
+                style={{ transform: `translate3d(-${currentSlide * 100}%, 0, 0)` }}
+                onTransitionEnd={handleTransitionEnd}
               >
-                {carouselImages.map((img, idx) => (
+                {carouselSlides.map((img, idx) => (
                   <div key={idx} className="carousel-slide">
-                    <img src={img.src} alt={img.alt} className="carousel-img" />
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      className="carousel-img"
+                      loading="eager"
+                      decoding="async"
+                      onClick={() => setSelectedImageIndex(idx % carouselImages.length)}
+                    />
                   </div>
                 ))}
               </div>
@@ -104,8 +210,11 @@ const Home = () => {
                   <button
                     key={idx}
                     type="button"
-                    className={`carousel-dot ${idx === currentSlide ? 'active' : ''}`}
-                    onClick={() => setCurrentSlide(idx)}
+                    className={`carousel-dot ${idx === currentSlide % carouselImages.length ? 'active' : ''}`}
+                    onClick={() => {
+                      setIsTransitionEnabled(true);
+                      setCurrentSlide(idx);
+                    }}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
                 ))}
@@ -114,6 +223,49 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Lightbox Modal for Carousel Image */}
+      {selectedImage && (
+        <div
+          className="carousel-modal-overlay"
+          onClick={() => setSelectedImageIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedImage.alt}
+        >
+          <div className="carousel-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="carousel-modal-close"
+              onClick={() => setSelectedImageIndex(null)}
+              aria-label="Close image preview"
+            >
+              <X size={22} />
+            </button>
+            <button
+              type="button"
+              className="carousel-modal-arrow carousel-modal-arrow-prev"
+              onClick={prevModalImage}
+              aria-label="Previous image"
+            >
+              <ChevronLeft size={26} />
+            </button>
+            <img
+              src={selectedImage.src}
+              alt={selectedImage.alt}
+              className="carousel-modal-image"
+            />
+            <button
+              type="button"
+              className="carousel-modal-arrow carousel-modal-arrow-next"
+              onClick={nextModalImage}
+              aria-label="Next image"
+            >
+              <ChevronRight size={26} />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* About Section */}
       <section className="about-section section-padding">
@@ -217,6 +369,83 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Recent Events */}
+      <section className="recent-events section-padding">
+        <div className="container">
+          <h2 className="heading-secondary text-center">Recent Events</h2>
+          <div className="recent-events-wrapper">
+            <button
+              type="button"
+              className="recent-events-arrow recent-events-arrow-prev"
+              onClick={() => scrollRecentEvents('prev')}
+              aria-label="Previous recent events"
+            >
+              <ArrowLeft size={18} />
+            </button>
+
+            <div className="recent-events-track" ref={recentEventsRef}>
+              {recentEventsData.map((event) => (
+                <div key={event.id} className="recent-event-card">
+                  <div className="recent-event-img-wrap">
+                    <img src={event.image} alt={event.title} className="recent-event-img" />
+                  </div>
+                  <div className="recent-event-body">
+                    <h3 className="recent-event-title">{event.title}</h3>
+                    <button
+                      type="button"
+                      className="recent-event-btn"
+                      onClick={() => setSelectedRecentEvent(event)}
+                    >
+                      view more...
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="recent-events-arrow recent-events-arrow-next"
+              onClick={() => scrollRecentEvents('next')}
+              aria-label="Next recent events"
+            >
+              <ArrowRight size={18} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {selectedRecentEvent && (
+        <div
+          className="recent-event-modal-overlay"
+          onClick={() => setSelectedRecentEvent(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedRecentEvent.title}
+        >
+          <div className="recent-event-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="recent-event-modal-close"
+              onClick={() => setSelectedRecentEvent(null)}
+              aria-label="Close event details"
+            >
+              <X size={20} />
+            </button>
+            <img
+              src={selectedRecentEvent.image}
+              alt={selectedRecentEvent.title}
+              className="recent-event-modal-img"
+            />
+            <div className="recent-event-modal-body">
+              <h3>{selectedRecentEvent.title}</h3>
+              <p className="recent-event-subtitle">{selectedRecentEvent.subtitle}</p>
+              <p>{selectedRecentEvent.description}</p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Testimonials */}
       <section className="testimonials section-padding">
